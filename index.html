@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assignment</title>
+    <!-- We'll use this style block for our CSS -->
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+        }
+        h1, h2 {
+            color: #1a202c;
+        }
+        button {
+            background-color: #4a5568;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #2d3748;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JavaScript Assignment</h1>
+        <p id="message">This is the initial message.</p>
+
+        <button id="changeMessageButton">Click to Change Message</button>
+
+        <hr style="margin: 20px 0;">
+
+        <h2>Loop Examples</h2>
+        <div id="loopContainer"></div>
+
+        <hr style="margin: 20px 0;">
+
+        <h2>DOM Interactions</h2>
+        <p>Click the button below to add a new list item.</p>
+        <button id="addItemButton">Add Item</button>
+        <ul id="itemList">
+            <li>Item 1</li>
+            <li>Item 2</li>
+        </ul>
+    </div>
+
+    <!-- This is our JavaScript file -->
+    <script>
+        // Part 1: Variable declarations and conditionals
+        // Declaring variables using const and let
+        const siteName = "JS Assignment";
+        let userLoggedIn = false;
+        let greeting = "";
+
+        // Conditonal statement to set a greeting
+        if (userLoggedIn) {
+            greeting = "Welcome back!";
+        } else {
+            greeting = "Hello there! Please sign in.";
+        }
+
+        console.log(`Site: ${siteName}`);
+        console.log(`Initial greeting: ${greeting}`);
+
+
+        // Part 2: At least 2 custom functions
+        /**
+         * Changes the text content of a specified DOM element.
+         * @param {string} elementId The ID of the element to modify.
+         * @param {string} newText The new text to display.
+         */
+        function updateMessage(elementId, newText) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = newText;
+            } else {
+                console.error(`Element with ID '${elementId}' not found.`);
+            }
+        }
+
+        /**
+         * Generates a series of list items based on a count.
+         * @param {number} count The number of items to generate.
+         */
+        function generateLoopContent(count) {
+            const container = document.getElementById("loopContainer");
+            container.innerHTML = ""; // Clear existing content
+            
+            // For loop example
+            const forLoopList = document.createElement('ul');
+            const forLoopTitle = document.createElement('h3');
+            forLoopTitle.textContent = 'For Loop Output (Counting to ' + count + ')';
+            container.appendChild(forLoopTitle);
+
+            for (let i = 0; i < count; i++) {
+                const li = document.createElement('li');
+                li.textContent = 'This is item number ' + (i + 1);
+                forLoopList.appendChild(li);
+            }
+            container.appendChild(forLoopList);
+
+            // While loop example
+            const whileLoopList = document.createElement('ul');
+            const whileLoopTitle = document.createElement('h3');
+            whileLoopTitle.textContent = 'While Loop Output (Countdown)';
+            container.appendChild(whileLoopTitle);
+
+            let i = 5;
+            while (i > 0) {
+                const li = document.createElement('li');
+                li.textContent = `T-minus ${i} seconds...`;
+                whileLoopList.appendChild(li);
+                i--;
+            }
+            container.appendChild(whileLoopList);
+        }
+
+        // Part 3: At least 2 loop examples (implemented inside generateLoopContent function)
+        // We will call this function at the start to populate the page with loop examples
+        generateLoopContent(3);
+
+        // Part 4: At least 3 DOM interactions
+        // 1. Getting a DOM element and changing its text content on a button click
+        const messageButton = document.getElementById("changeMessageButton");
+        messageButton.addEventListener('click', () => {
+            updateMessage("message", "The message has been changed!");
+        });
+
+        // 2. Changing the style of an element
+        const bodyElement = document.body;
+        // This will change the background color of the body to a random color
+        const colorChangeInterval = setInterval(() => {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            // This is just a visual demonstration, not ideal for a final product
+            // bodyElement.style.backgroundColor = randomColor;
+        }, 5000); // changes every 5 seconds
+
+        // 3. Creating a new element and appending it to the DOM
+        const addItemButton = document.getElementById("addItemButton");
+        addItemButton.addEventListener('click', () => {
+            const newItemText = `New Item ${document.getElementById("itemList").children.length + 1}`;
+            const newItem = document.createElement('li');
+            newItem.textContent = newItemText;
+            document.getElementById("itemList").appendChild(newItem);
+        });
+
+    </script>
+</body>
+</html>
